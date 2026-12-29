@@ -1,0 +1,14 @@
+/* Base styles: reset, dialog, toast and chart tooltip */
+*{box-sizing:border-box;min-width:0;margin:0}
+body{min-height:100vh;overflow-x:clip;-webkit-font-smoothing:antialiased;line-height:1.55}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0}
+input,select,textarea{font-size:16px;width:100%;min-height:44px;padding:9px 13px}input[type=range]{padding:0;min-height:30px}
+ul,ol{list-style:none;padding:0}a{color:inherit}svg{display:block}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--focus,#4f8cff);outline-offset:2px}
+label{display:block;font-size:14px;font-weight:600;margin:14px 0 5px}.err{color:var(--bad,#dc3c3d);font-size:14px;min-height:1.4em}
+dialog{margin:auto;width:min(520px,100% - 28px);max-height:calc(100% - 28px);overflow:auto;border:0;border-radius:20px;padding:26px;background:var(--panel);color:var(--ink)}
+dialog::backdrop{background:#0008;backdrop-filter:blur(4px)}dialog[open]{animation:rise .3s cubic-bezier(.22,1,.36,1)}@keyframes rise{from{opacity:0;transform:translateY(24px)}}
+.x{float:right;width:44px;height:44px;margin:-10px -10px 0 8px;border-radius:50%;font-size:24px;line-height:1}.x:hover{background:#8882}
+#toast{position:fixed;z-index:99;left:50%;bottom:24px;translate:-50% 0;max-width:calc(100% - 28px);padding:11px 20px;border-radius:12px;background:var(--ink);color:var(--panel);font-weight:600;font-size:15px;opacity:0;transform:translateY(16px);transition:.3s;pointer-events:none}#toast.on{opacity:1;transform:none}
+[data-tip]{position:relative}[data-tip]:is(:hover,:focus)::after{content:attr(data-tip);position:absolute;z-index:5;bottom:calc(100% + 6px);left:50%;translate:-50% 0;padding:5px 10px;border-radius:8px;background:var(--ink);color:var(--panel);font:600 13px/1.4 inherit;font-size:13px;white-space:pre;pointer-events:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
